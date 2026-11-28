@@ -1,0 +1,26 @@
+{
+  "name": "Ciswanto Top Up Game",
+  "short_name": "Ciswanto Top Up",
+  "description": "Layanan pemesanan top up game Mobile dan PC.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080b12",
+  "theme_color": "#080b12",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./assets/logo-ciswanto.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/logo-ciswanto.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
