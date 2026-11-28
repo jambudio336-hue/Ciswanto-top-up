@@ -1,4 +1,4 @@
-const CACHE_NAME = "ciswanto-topup-v2";
+const CACHE_NAME = "ciswanto-topup-v3";
 const CORE_ASSETS = ["./","./index.html","./manifest.webmanifest","./assets/logo-ciswanto.png","./assets/sampul-ciswanto.png","./assets/ceo-ciswanto.png","./assets/foto-profil-ciswanto.jpg","./assets/video-ciswanto.mp4"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS).catch(() => {})));
