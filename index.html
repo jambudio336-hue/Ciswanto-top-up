@@ -153,8 +153,15 @@ $("#helpWa").href="https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent("Halo Ad
 async function enableNotifications(){
  if(!("Notification" in window)){toast("Notifikasi tidak didukung","Browser ini tidak menyediakan Web Notifications.");return;}
  const permission=await Notification.requestPermission();
- if(permission==="granted"){toast("Notifikasi diaktifkan","Browser mengizinkan notifikasi dari situs ini.");new Notification("Ciswanto Top Up",{body:"Notifikasi browser berhasil diaktifkan.",icon:"https://cdn-icons-png.flaticon.com/512/616/616490.png"});}
- else toast("Izin notifikasi belum aktif","Ubah izin situs melalui pengaturan browser jika diperlukan.");
+ if(permission!=="granted"){toast("Izin notifikasi belum aktif","Ubah izin situs melalui pengaturan browser jika diperlukan.");return;}
+ try{
+  if("serviceWorker" in navigator){
+   const reg=await navigator.serviceWorker.register("./sw.js");
+   await navigator.serviceWorker.ready;
+   await reg.showNotification("Ciswanto Top Up",{body:"Notifikasi browser berhasil diaktifkan.",icon:"https://cdn-icons-png.flaticon.com/512/616/616490.png",tag:"ciswanto-welcome"});
+  }else{toast("Izin aktif","Browser mengizinkan notifikasi, tetapi service worker tidak tersedia.");}
+  toast("Notifikasi diaktifkan","Izin browser aktif untuk notifikasi dari situs ini.");
+ }catch(err){toast("Notifikasi belum dapat ditampilkan","Coba buka website melalui HTTPS dan periksa izin browser.");}
 }
 $("#notifyBtn").addEventListener("click",enableNotifications);$("#notifyMobile").addEventListener("click",enableNotifications);
 $("#year").textContent=new Date().getFullYear();renderCart();
