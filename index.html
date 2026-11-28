@@ -30,10 +30,10 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <header class="sticky top-0 z-40 border-b border-white/10 bg-[#080b12]/85 backdrop-blur-xl">
  <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6">
   <a href="#home" class="flex items-center gap-3"><img src="./assets/logo-ciswanto.png" alt="Logo Ciswanto Top Up Game" class="h-11 w-11 rounded-xl border border-cyan-300/40 object-cover shadow-lg shadow-cyan-400/20"><span class="text-sm font-black tracking-wide sm:text-base">CISWANTO <span class="text-cyan-300">TOP UP GAME</span><small class="block text-[9px] font-semibold tracking-[.24em] text-slate-500">TOKO TOP UP GAME</small></span></a>
-  <nav class="desktop-nav items-center gap-7 text-xs font-semibold text-slate-300"><a class="hover:text-cyan-300" href="#home">Beranda</a><a class="hover:text-cyan-300" href="#catalog">Katalog Game</a><a class="hover:text-cyan-300" href="#jual-game">Game Dijual</a><a class="hover:text-cyan-300" href="#payments">Pembayaran</a><a class="hover:text-cyan-300" href="#promo">Promo</a><a class="hover:text-cyan-300" href="#steps">Cara Pesan</a><a class="hover:text-cyan-300" href="#help">Bantuan</a></nav>
+  <nav class="desktop-nav items-center gap-7 text-xs font-semibold text-slate-300"><a class="hover:text-cyan-300" href="#home">Beranda</a><a class="hover:text-cyan-300" href="#catalog">Katalog Game</a><a class="hover:text-cyan-300" href="#jual-game">Game Dijual</a><a class="hover:text-cyan-300" href="#payments">Pembayaran</a><a class="hover:text-cyan-300" href="#promo">Promo</a><a class="hover:text-cyan-300" href="#steps">Cara Pesan</a><a class="hover:text-cyan-300" href="#riwayat">Riwayat</a><a class="hover:text-cyan-300" href="#faq">FAQ</a><a class="hover:text-cyan-300" href="#help">Bantuan</a></nav>
   <div class="flex items-center gap-2"><button id="notifyBtn" class="hidden rounded-xl border border-white/10 px-3 py-2 text-xs text-slate-300 sm:inline-flex"><i class="fa-regular fa-bell mr-2"></i>Aktifkan notifikasi</button><button id="cartBtn" class="relative rounded-xl border border-white/10 px-3 py-2.5 text-sm"><i class="fa-solid fa-cart-shopping"></i><span id="cartCount" class="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-cyan-300 px-1 text-[10px] font-black text-slate-950">0</span></button><button id="menuBtn" class="ml-1 rounded-lg p-2 sm:hidden" aria-label="Menu"><i class="fa-solid fa-bars"></i></button></div>
  </div>
- <nav id="mobileNav" class="mobile-nav hidden flex-col gap-4 border-t border-white/10 px-5 py-4 text-sm text-slate-300 sm:hidden"><a href="#home">Beranda</a><a href="#catalog">Katalog Game</a><a href="#jual-game">Game Dijual</a><a href="#payments">Pembayaran</a><a href="#promo">Promo</a><a href="#steps">Cara Pesan</a><a href="#help">Bantuan</a><button id="notifyMobile" class="text-left text-cyan-300">Aktifkan notifikasi</button></nav>
+ <nav id="mobileNav" class="mobile-nav hidden flex-col gap-4 border-t border-white/10 px-5 py-4 text-sm text-slate-300 sm:hidden"><a href="#home">Beranda</a><a href="#catalog">Katalog Game</a><a href="#jual-game">Game Dijual</a><a href="#payments">Pembayaran</a><a href="#promo">Promo</a><a href="#steps">Cara Pesan</a><a href="#riwayat">Riwayat</a><a href="#faq">FAQ</a><a href="#help">Bantuan</a><button id="notifyMobile" class="text-left text-cyan-300">Aktifkan notifikasi</button></nav>
 </header>
 <aside id="installNotice" class="fixed bottom-4 left-4 right-4 z-[70] mx-auto hidden max-w-xl rounded-2xl border border-cyan-300/30 bg-[#101827]/95 p-4 shadow-2xl shadow-black/50 backdrop-blur-xl" role="dialog" aria-label="Pasang aplikasi Ciswanto Top Up"><div class="flex items-start gap-3"><img src="./assets/logo-ciswanto.png" alt="" class="h-12 w-12 rounded-xl object-cover"><div class="min-w-0 flex-1"><p class="text-sm font-extrabold">Pasang Ciswanto Top Up Game</p><p id="installNoticeText" class="mt-1 text-xs leading-5 text-slate-300">Akses lebih cepat langsung dari layar utama perangkatmu.</p><div class="mt-3 flex flex-wrap gap-2"><button id="installAppBtn" class="btn-main rounded-lg px-3 py-2 text-xs">Pasang aplikasi</button><a href="https://github.com/jambudio336-hue/Ciswanto-top-up/releases/latest" target="_blank" rel="noopener" class="rounded-lg border border-white/15 px-3 py-2 text-xs font-bold">Cek APK Android</a></div></div><button id="closeInstallNotice" class="rounded-lg p-2 text-slate-400" aria-label="Tutup pemberitahuan"><i class="fa-solid fa-xmark"></i></button></div></aside>
 <main id="home">
@@ -122,6 +122,25 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
    <div class="grid gap-4 md:grid-cols-3"><div class="glass rounded-2xl p-6"><span class="text-3xl font-black text-cyan-300">01</span><h3 class="mt-4 font-extrabold">Pilih game & paket</h3><p class="mt-2 text-xs leading-6 text-slate-400">Cari game, klik tombol tambah, lalu tentukan nominal top up.</p></div><div class="glass rounded-2xl p-6"><span class="text-3xl font-black text-cyan-300">02</span><h3 class="mt-4 font-extrabold">Isi data pemain</h3><p class="mt-2 text-xs leading-6 text-slate-400">Masukkan Player ID dan server bila diperlukan. Jangan berikan password atau OTP.</p></div><div class="glass rounded-2xl p-6"><span class="text-3xl font-black text-cyan-300">03</span><h3 class="mt-4 font-extrabold">Konfirmasi admin</h3><p class="mt-2 text-xs leading-6 text-slate-400">Kirim ringkasan pesanan ke WhatsApp dan tunggu konfirmasi harga serta pembayaran.</p></div></div>
   </div>
  </section>
+ <section id="riwayat" class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+  <div class="glass rounded-3xl p-6 sm:p-8">
+   <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div><p class="text-[10px] font-black tracking-[.24em] text-cyan-300">PESANAN KAMU</p><h2 class="mt-2 text-2xl font-black">Riwayat & <span class="gradient-text">Pelacakan Pesanan</span></h2><p class="mt-2 max-w-xl text-xs leading-5 text-slate-400">Lihat pesanan yang pernah dibuat dari browser/perangkat ini. Status terbaru tetap perlu dikonfirmasi admin melalui WhatsApp.</p></div>
+    <button id="refreshHistory" class="rounded-xl border border-cyan-300/30 px-4 py-3 text-xs font-bold text-cyan-200"><i class="fa-solid fa-rotate mr-2"></i>Muat riwayat</button>
+   </div>
+   <div id="orderHistoryList" class="mt-5 space-y-3"><div class="rounded-xl border border-white/10 bg-white/[.03] p-4 text-xs text-slate-400">Belum ada pesanan tersimpan di perangkat ini.</div></div>
+   <p class="mt-3 text-[10px] text-slate-500">Catatan: riwayat disimpan lokal di browser, bukan database server. Hapus data browser dapat menghapus riwayat ini.</p>
+  </div>
+ </section>
+ <section id="faq" class="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
+  <div class="mb-6"><p class="text-[10px] font-black tracking-[.24em] text-violet-300">PUSAT INFORMASI</p><h2 class="mt-2 text-3xl font-black">Pertanyaan <span class="gradient-text">Umum</span></h2></div>
+  <div class="grid gap-3 md:grid-cols-2">
+   <details class="glass rounded-2xl p-5"><summary class="cursor-pointer text-sm font-bold">Bagaimana cara memesan top up?</summary><p class="mt-3 text-xs leading-6 text-slate-400">Pilih game dan paket, isi Player ID yang benar, lalu kirim ringkasan ke WhatsApp admin. Tunggu konfirmasi harga dan instruksi pembayaran.</p></details>
+   <details class="glass rounded-2xl p-5"><summary class="cursor-pointer text-sm font-bold">Apakah saya perlu memberikan kata sandi akun?</summary><p class="mt-3 text-xs leading-6 text-slate-400">Tidak. Jangan pernah memberikan kata sandi, PIN, kode OTP, atau akses akun. Ikuti hanya data yang diperlukan pada formulir.</p></details>
+   <details class="glass rounded-2xl p-5"><summary class="cursor-pointer text-sm font-bold">Kapan pesanan diproses?</summary><p class="mt-3 text-xs leading-6 text-slate-400">Waktu proses dan ketersediaan paket dikonfirmasi admin sebelum pembayaran. Jangan menganggap pesanan selesai sebelum menerima konfirmasi.</p></details>
+   <details class="glass rounded-2xl p-5"><summary class="cursor-pointer text-sm font-bold">Apakah pembayaran otomatis?</summary><p class="mt-3 text-xs leading-6 text-slate-400">Belum. Website ini menyiapkan pesanan dan meneruskannya ke admin. Pembayaran harus mengikuti instruksi resmi yang dikonfirmasi admin.</p></details>
+  </div>
+ </section>
  <section id="help" class="mx-auto max-w-7xl px-4 py-16 sm:px-6"><div class="flex flex-col justify-between gap-6 rounded-3xl border border-cyan-300/20 bg-gradient-to-br from-cyan-300/10 to-violet-500/10 p-7 sm:flex-row sm:items-center sm:p-10"><div><p class="text-[10px] font-black tracking-[.2em] text-cyan-300">BUTUH BANTUAN?</p><h2 class="mt-2 text-2xl font-black sm:text-3xl">Ada pertanyaan soal top up?</h2><p class="mt-2 text-sm text-slate-400">Hubungi admin Ciswanto untuk memeriksa harga, promo, dan ketersediaan.</p></div><a id="helpWa" href="#" class="btn-main inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm"><i class="fa-brands fa-whatsapp text-lg"></i> Chat Admin</a></div></section>
 </main>
 <footer class="border-t border-white/10 py-8"><div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-6"><div><b class="text-white">CISWANTO <span class="text-cyan-300">TOP UP GAME</span></b><p class="mt-1">Toko Game • Ponsel & PC</p></div><p>© <span id="year"></span> Ciswanto Top Up Game. Hak cipta dilindungi.</p><p>Layanan pemesanan top up game</p></div></footer>
@@ -139,7 +158,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 let activeGame = null;
 let cart = JSON.parse(localStorage.getItem("ciswanto_cart") || "[]");
-let lastOrder = null;
+let lastOrder = null;\nlet orderHistory = JSON.parse(localStorage.getItem("ciswanto_order_history") || "[]");
 
 function toast(title, detail=""){
  const el=document.createElement("div");el.className="toast glass rounded-xl p-4 shadow-2xl";
@@ -172,7 +191,7 @@ $("#closeOrder").addEventListener("click",()=>closeModal("#orderModal"));
 $("#orderForm").addEventListener("submit",e=>{
  e.preventDefault();if(!activeGame)return;
  const order={id:"CSW"+Date.now().toString().slice(-8),game:activeGame.name,player:$("#playerId").value.trim(),server:$("#serverId").value.trim(),pack:$("#packageSelect").value,buyer:$("#buyerName").value.trim(),note:$("#buyerNote").value.trim(),payment:$("#paymentMethod").value,created:new Date().toISOString(),status:"Menunggu konfirmasi admin"};
- lastOrder=order;localStorage.setItem("ciswanto_last_order",JSON.stringify(order));
+ lastOrder=order;localStorage.setItem("ciswanto_last_order",JSON.stringify(order));\n orderHistory=[order,...orderHistory.filter(item=>item.id!==order.id)].slice(0,20);localStorage.setItem("ciswanto_order_history",JSON.stringify(orderHistory));renderOrderHistory();
  const message=["Halo Admin Ciswanto, saya ingin konfirmasi pesanan.","","ID Pesanan: "+order.id,"Game: "+order.game,"Player ID: "+order.player,order.server?"Server/Zone: "+order.server:"","Paket: "+order.pack,"Nama: "+order.buyer,"Metode pembayaran pilihan: "+order.payment,order.note?"Catatan: "+order.note:"","","Mohon konfirmasi harga final, ketersediaan metode pembayaran, dan instruksi pembayaran resmi. Saya belum melakukan pembayaran. Terima kasih."].filter(Boolean).join("\n");
  closeModal("#orderModal");toast("Pesanan berhasil disiapkan","Silakan kirim rincian ke WhatsApp admin untuk konfirmasi.");
  if(activeGame.fromCart){cart=[];saveCart();}
@@ -207,7 +226,15 @@ async function enableNotifications(){
  }catch(err){toast("Notifikasi belum dapat ditampilkan","Coba buka website melalui HTTPS dan periksa izin browser.");}
 }
 $("#notifyBtn").addEventListener("click",enableNotifications);$("#notifyMobile").addEventListener("click",enableNotifications);
-$("#year").textContent=new Date().getFullYear();renderCart();
+function renderOrderHistory(){
+ const host=$("#orderHistoryList");if(!host)return;
+ orderHistory=JSON.parse(localStorage.getItem("ciswanto_order_history")||"[]");
+ if(!orderHistory.length){host.innerHTML='<div class="rounded-xl border border-white/10 bg-white/[.03] p-4 text-xs text-slate-400">Belum ada pesanan tersimpan di perangkat ini.</div>';return;}
+ host.innerHTML=orderHistory.map(o=>'<article class="rounded-xl border border-white/10 bg-white/[.03] p-4"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-xs">'+escapeHtml(o.id)+'</b><span class="rounded-full border border-amber-300/20 bg-amber-300/10 px-2 py-1 text-[10px] text-amber-200">'+escapeHtml(o.status||"Menunggu konfirmasi admin")+'</span></div><p class="mt-2 text-xs text-slate-300">'+escapeHtml(o.game)+' • '+escapeHtml(o.pack)+'</p><p class="mt-1 text-[10px] text-slate-500">Dibuat: '+escapeHtml(new Date(o.created).toLocaleString("id-ID"))+' · Pembayaran: '+escapeHtml(o.payment)+'</p><button class="ask-order mt-3 rounded-lg border border-emerald-300/25 px-3 py-2 text-[10px] font-bold text-emerald-200" data-id="'+escapeHtml(o.id)+'">Tanyakan status via WhatsApp</button></article>').join("");
+ $(".ask-order").forEach(btn=>btn.addEventListener("click",()=>{const o=orderHistory.find(x=>x.id===btn.dataset.id);if(!o)return;const msg="Halo Admin Ciswanto, saya ingin menanyakan status pesanan "+o.id+". Game: "+o.game+". Paket: "+o.pack+". Mohon informasi terbaru. Terima kasih.";window.open("https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(msg),"_blank","noopener");}));
+}
+$("#refreshHistory")?.addEventListener("click",()=>{renderOrderHistory();toast("Riwayat dimuat","Menampilkan pesanan yang tersimpan di perangkat ini.");});
+$("#year").textContent=new Date().getFullYear();renderCart();renderOrderHistory();
 const brandVideo=$("#brandVideo"),videoSoundBtn=$("#videoSoundBtn");
 videoSoundBtn.addEventListener("click",async()=>{try{brandVideo.muted=false;brandVideo.volume=1;await brandVideo.play();videoSoundBtn.innerHTML='<i class="fa-solid fa-volume-high mr-1"></i> Suara aktif';videoSoundBtn.disabled=true;videoSoundBtn.classList.add("opacity-70");}catch(err){toast("Audio belum bisa diputar","Coba ketuk tombol suara sekali lagi.");}});
 setTimeout(()=>toast("Selamat datang!","Pilih game untuk mulai membuat pesanan."),900);
