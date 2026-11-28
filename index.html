@@ -24,6 +24,67 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .scrollbar-hide::-webkit-scrollbar{display:none}
 @media(max-width:640px){.cover{height:115px}.hero-title{letter-spacing:-2px}.desktop-nav{display:none}.mobile-nav.open{display:flex}}
 </style>
+
+<style id="ciswanto-modern-light-theme">
+:root{color-scheme:light;--cyan:#087f9b;--violet:#6752c8;--bg:#f4f7fb;--panel:#fff;--muted:#64748b}
+html{scroll-padding-top:88px}
+body{background:#f4f7fb!important;color:#172033!important;min-width:320px;overflow-x:hidden}
+body:before{background:radial-gradient(ellipse at 8% 0%,#0ea5e91a,transparent 34%),radial-gradient(ellipse at 95% 20%,#8b5cf61a,transparent 32%)!important}
+header{background:rgba(255,255,255,.92)!important;border-color:#e2e8f0!important;box-shadow:0 6px 24px #0f172a0b}
+header a,header button{color:#334155}
+.glass{background:rgba(255,255,255,.94)!important;border:1px solid #e2e8f0!important;backdrop-filter:blur(18px);box-shadow:0 14px 40px #0f172a0a}
+.game-card{background:#fff!important;border:1px solid #e2e8f0!important;box-shadow:0 8px 24px #0f172a08}
+.game-card:hover{border-color:#67c5d8!important;box-shadow:0 18px 42px #0f172a12}
+.cover:after{background:linear-gradient(transparent,#0f172a55)!important}
+.btn-main{background:linear-gradient(105deg,#0e9fbd,#647de8)!important;color:#fff!important;box-shadow:0 8px 18px #0e9fbd22}
+.field{background:#fff!important;border:1px solid #cbd5e1!important;color:#172033!important;box-shadow:0 1px 2px #0f172a08}
+.field::placeholder{color:#94a3b8!important}
+.field:focus{border-color:#0891b2!important;box-shadow:0 0 0 3px #0891b21c}
+button,a,[role=button],select{ -webkit-tap-highlight-color:transparent}
+button:not(:disabled),a[href]{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0891b255!important;outline-offset:3px}
+[class*="text-white"],[class*="text-slate-100"],[class*="text-slate-200"],[class*="text-slate-300"],[class*="text-gray-100"],[class*="text-gray-200"]{color:#263449!important}
+[class*="text-slate-400"],[class*="text-slate-500"],[class*="text-slate-600"],[class*="text-gray-400"],[class*="text-gray-500"]{color:#64748b!important}
+[class*="border-white/"],[class*="border-slate-"]{border-color:#e2e8f0!important}
+[class*="bg-[#080b12]"],[class*="bg-[#090f1a]"],[class*="bg-[#101827]"],[class*="bg-slate-950"],[class*="bg-slate-900"]{background-color:#fff!important}
+[class*="bg-white/"]{background-color:#f8fafc!important}
+[class*="from-slate-900"],[class*="to-slate-950"],[class*="via-slate-900"]{--tw-gradient-from:#f8fafc!important;--tw-gradient-to:#eef2f7!important;--tw-gradient-stops:var(--tw-gradient-from),#f8fafc,var(--tw-gradient-to)!important}
+.gradient-text{background:linear-gradient(100deg,#172033 5%,#0787a5 55%,#6957c8)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+#mobileNav{background:#fff!important;border-color:#e2e8f0!important;box-shadow:0 16px 28px #0f172a12}
+#mobileNav a{padding:9px 0;color:#334155!important}
+.modal{background:#0f172a80!important}
+.modal .glass{background:#fff!important}
+#backToTop{background:#fff!important;color:#087f9b!important;border-color:#b6dce5!important}
+#floatingHelp{box-shadow:0 10px 28px #16a34a45}
+#cisAiLauncher{background:#fff!important;color:#087f9b!important;border:1px solid #b6dce5!important;box-shadow:0 10px 30px #0f172a20!important}
+#cisAiChat{background:#fff!important;border:1px solid #dbe4ef!important;box-shadow:0 22px 70px #0f172a30!important}
+#cisAiChat .ai-head{background:#f1f7fa!important;color:#172033!important;border-bottom:1px solid #e2e8f0!important}
+#cisAiChat .ai-head small{color:#64748b!important}
+#cisAiMessages{background:#fff!important}
+#cisAiChat .ai-bot{background:#f1f5f9!important;color:#263449!important}
+#cisAiChat .ai-user{background:#dff6fb!important;color:#164e63!important}
+#cisAiForm{background:#fff!important;border-top:1px solid #e2e8f0!important}
+#cisAiInput{background:#f8fafc!important;color:#172033!important;border:1px solid #cbd5e1!important}
+footer{background:#fff!important;border-color:#e2e8f0!important}
+img,video{max-width:100%}
+section{scroll-margin-top:88px}
+@media(min-width:768px){.cover{height:160px}.game-card{min-width:0}}
+@media(max-width:767px){
+ header .max-w-7xl{height:64px!important}
+ .hero-title{font-size:clamp(2.2rem,11vw,3.8rem)!important;line-height:1.02!important;letter-spacing:-.055em!important}
+ .cover{height:112px}
+ .game-card{border-radius:16px}
+ #mobileNav.open{display:flex!important}
+ #cisAiChat{right:12px!important;left:12px!important;bottom:82px!important;width:auto!important;max-height:min(72dvh,620px)!important}
+ #cisAiLauncher{right:12px!important;bottom:72px!important}
+ #floatingHelp{right:12px!important;bottom:14px!important;width:50px!important;height:50px!important}
+ #backToTop{left:12px!important;bottom:14px!important}
+ .modal{align-items:flex-end!important;padding:8px!important}
+ .modal>div{max-height:90dvh!important;border-radius:22px 22px 14px 14px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 <div class="h-1 bg-gradient-to-r from-cyan-300 via-violet-500 to-fuchsia-500"></div>
@@ -299,7 +360,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
    PERINGATAN: key di HTML publik dapat dilihat dan disalahgunakan siapa pun.
    Gunakan hanya key uji dengan limit rendah; jangan gunakan key utama.
 */
-const OPENROUTER_API_KEY = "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";
+const OPENROUTER_API_KEY = "TEMPEL_API_KEY_OPENROUTER_DI_SINI";
 const OPENROUTER_MODEL = "openrouter/free";
 (function(){
  const launcher=document.getElementById("cisAiLauncher"),panel=document.getElementById("cisAiChat");
@@ -333,4 +394,46 @@ const OPENROUTER_MODEL = "openrouter/free";
 })();
 </script>
 
+
+<script id="ciswanto-ui-polish">
+(function(){
+  // Mobile navigation: close after navigation and keep aria state in sync.
+  const menu=document.getElementById('menuBtn');
+  const nav=document.getElementById('mobileNav');
+  if(menu&&nav){
+    menu.setAttribute('aria-expanded','false');
+    menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(nav.classList.contains('open'))));
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+  }
+  // Close dialogs by tapping the backdrop or pressing Escape.
+  document.querySelectorAll('.modal').forEach(modal=>{
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
+      const chat=document.getElementById('cisAiChat');if(chat)chat.classList.remove('open');
+      if(nav){nav.classList.remove('open');if(menu)menu.setAttribute('aria-expanded','false');}
+    }
+  });
+  // Prevent accidental double submission and provide clear loading feedback.
+  const orderForm=document.getElementById('orderForm');
+  if(orderForm)orderForm.addEventListener('submit',()=>{
+    const submit=orderForm.querySelector('button[type="submit"]');
+    if(submit){submit.disabled=true;const old=submit.innerHTML;submit.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Menyiapkan pesanan...';setTimeout(()=>{submit.disabled=false;submit.innerHTML=old;},1800);}
+  });
+  // Add consistent touch targets to compact controls.
+  document.querySelectorAll('button').forEach(b=>{
+    if(!b.hasAttribute('aria-label')&&!b.textContent.trim()&&!b.querySelector('i'))return;
+    b.style.touchAction='manipulation';
+  });
+  // Make in-page navigation reliable on mobile and desktop.
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    const id=a.getAttribute('href');if(!id||id==='#')return;
+    const target=document.querySelector(id);if(!target)return;
+    e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});
+    if(history.replaceState)history.replaceState(null,'',id);
+  }));
+})();
+</script>
 </body></html>
