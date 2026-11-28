@@ -99,6 +99,65 @@ section h2{letter-spacing:-.045em}
 @media(max-width:640px){#integrasi article{padding:18px!important}}
 
 </style>
+
+<style id="ciswanto-responsive-v2">
+:root{scroll-behavior:smooth}
+body{min-width:320px;overflow-x:clip}
+main,header,footer{width:100%}
+button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
+button,a,summary{touch-action:manipulation}
+button:not(:disabled),a[href],summary{cursor:pointer}
+button:disabled{cursor:not-allowed}
+img,video{display:block;max-width:100%}
+#gameGrid{align-items:stretch}
+#gameGrid>.game-card{min-width:0;height:100%;display:flex;flex-direction:column}
+#gameGrid>.game-card>div:last-child{display:flex;flex:1;flex-direction:column}
+#gameGrid .order-game{min-width:44px;min-height:44px}
+.filter-btn{min-height:42px;white-space:nowrap}
+.field{min-height:46px;font-size:16px}
+.btn-main,button{min-height:40px}
+#cisAiLauncher{min-height:48px}
+#cisAiSend{min-width:64px;min-height:44px}
+#cisAiChat{padding-bottom:env(safe-area-inset-bottom);max-height:calc(100dvh - 9rem)}
+#cisAiMessages{overscroll-behavior:contain}
+#cisAiForm{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.modal{overscroll-behavior:contain}
+.modal>div{overscroll-behavior:contain}
+#mobileNav{max-height:calc(100dvh - 65px);overflow-y:auto;overscroll-behavior:contain}
+#mobileNav a,#mobileNav button{min-height:42px;display:flex;align-items:center}
+section[id]{scroll-margin-top:84px}
+@media(max-width:640px){
+  header .max-w-7xl{padding-left:14px!important;padding-right:14px!important}
+  header a img{width:38px;height:38px}
+  header a span{font-size:11px!important}
+  #gameGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #gameGrid .cover{height:108px}
+  #gameGrid .game-card h3{font-size:12px;line-height:1.35}
+  #gameGrid .game-card .p-3{padding:11px}
+  #gameGrid .game-card .mt-4{margin-top:12px}
+  #gameGrid .order-game{width:42px;height:42px}
+  #categoryFilters{margin-right:-4px;padding-right:4px}
+  .hero-title{overflow-wrap:anywhere}
+  #cisAiChat{left:10px!important;right:10px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;width:auto!important;height:min(68dvh,560px)!important;max-height:calc(100dvh - 120px)!important}
+  #cisAiLauncher{right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+  #floatingHelp{right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+  #backToTop{left:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+  .modal{padding:8px!important;align-items:flex-end!important}
+  #cartModal>div,#orderModal>div{width:100%;max-height:calc(92dvh - env(safe-area-inset-bottom))!important;padding:18px!important;border-radius:22px 22px 14px 14px!important}
+  #brandVideo{min-height:190px;object-fit:cover}
+}
+@media(min-width:641px) and (max-width:1023px){
+  #gameGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1024px){
+  #gameGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #cisAiChat{width:min(410px,calc(100vw - 2rem));height:min(580px,calc(100dvh - 13rem))}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
 </head>
 <body>
 <div class="h-1 bg-gradient-to-r from-cyan-300 via-violet-500 to-fuchsia-500"></div>
