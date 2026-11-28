@@ -146,6 +146,11 @@ section[id]{scroll-margin-top:84px}
   #cartModal>div,#orderModal>div{width:100%;max-height:calc(92dvh - env(safe-area-inset-bottom))!important;padding:18px!important;border-radius:22px 22px 14px 14px!important}
   #brandVideo{min-height:190px;object-fit:cover}
 }
+@media(min-width:640px) and (max-width:1099px){
+  #menuBtn{display:inline-flex!important}
+  #mobileNav.open{display:flex!important}
+}
+@media(min-width:1100px){.desktop-nav{display:flex!important}}
 @media(min-width:641px) and (max-width:1023px){
   #gameGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
