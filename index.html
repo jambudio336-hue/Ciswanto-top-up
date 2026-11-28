@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b12">
 <meta name="description" content="Ciswanto Top Up Game menyediakan layanan pemesanan top up game Mobile dan PC dengan proses mudah dan konfirmasi admin.">
 <title>Ciswanto Top Up Game | Top Up Game Mobile & PC</title>
+<link rel="icon" type="image/png" href="./assets/logo-ciswanto.png">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -26,13 +27,28 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div class="h-1 bg-gradient-to-r from-cyan-300 via-violet-500 to-fuchsia-500"></div>
 <header class="sticky top-0 z-40 border-b border-white/10 bg-[#080b12]/85 backdrop-blur-xl">
  <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6">
-  <a href="#home" class="flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-xl bg-cyan-300 text-xl font-black text-slate-950 shadow-lg shadow-cyan-400/20">C</span><span class="text-sm font-black tracking-wide sm:text-base">CISWANTO <span class="text-cyan-300">TOP UP GAME</span><small class="block text-[9px] font-semibold tracking-[.24em] text-slate-500">TOKO TOP UP GAME</small></span></a>
+  <a href="#home" class="flex items-center gap-3"><img src="./assets/logo-ciswanto.png" alt="Logo Ciswanto Top Up Game" class="h-11 w-11 rounded-xl border border-cyan-300/40 object-cover shadow-lg shadow-cyan-400/20"><span class="text-sm font-black tracking-wide sm:text-base">CISWANTO <span class="text-cyan-300">TOP UP GAME</span><small class="block text-[9px] font-semibold tracking-[.24em] text-slate-500">TOKO TOP UP GAME</small></span></a>
   <nav class="desktop-nav items-center gap-7 text-xs font-semibold text-slate-300"><a class="hover:text-cyan-300" href="#home">Beranda</a><a class="hover:text-cyan-300" href="#catalog">Daftar Game</a><a class="hover:text-cyan-300" href="#promo">Promo</a><a class="hover:text-cyan-300" href="#steps">Cara Pesan</a><a class="hover:text-cyan-300" href="#help">Bantuan</a></nav>
   <div class="flex items-center gap-2"><button id="notifyBtn" class="hidden rounded-xl border border-white/10 px-3 py-2 text-xs text-slate-300 sm:inline-flex"><i class="fa-regular fa-bell mr-2"></i>Aktifkan notifikasi</button><button id="cartBtn" class="relative rounded-xl border border-white/10 px-3 py-2.5 text-sm"><i class="fa-solid fa-cart-shopping"></i><span id="cartCount" class="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-cyan-300 px-1 text-[10px] font-black text-slate-950">0</span></button><button id="menuBtn" class="ml-1 rounded-lg p-2 sm:hidden" aria-label="Menu"><i class="fa-solid fa-bars"></i></button></div>
  </div>
  <nav id="mobileNav" class="mobile-nav hidden flex-col gap-4 border-t border-white/10 px-5 py-4 text-sm text-slate-300 sm:hidden"><a href="#home">Beranda</a><a href="#catalog">Daftar Game</a><a href="#promo">Promo</a><a href="#steps">Cara Pesan</a><a href="#help">Bantuan</a><button id="notifyMobile" class="text-left text-cyan-300">Aktifkan notifikasi</button></nav>
 </header>
 <main id="home">
+ <section class="mx-auto max-w-7xl px-4 pt-5 sm:px-6">
+  <div class="relative overflow-hidden rounded-3xl border border-cyan-300/20 bg-slate-950 shadow-2xl shadow-cyan-950/30">
+   <video id="brandVideo" class="aspect-video w-full object-cover" autoplay muted loop playsinline preload="metadata" poster="./assets/sampul-ciswanto.png">
+    <source src="./assets/video-ciswanto.mp4" type="video/mp4">
+    Browser kamu tidak mendukung pemutaran video.
+   </video>
+   <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5 sm:p-8">
+    <p class="text-[10px] font-black tracking-[.24em] text-cyan-200">SELAMAT DATANG DI</p>
+    <h2 class="mt-1 text-2xl font-black sm:text-4xl">CISWANTO <span class="text-cyan-300">TOP UP GAME</span></h2>
+    <p class="mt-2 text-xs text-slate-200 sm:text-sm">Tempat pesan top up game favoritmu dengan mudah.</p>
+   </div>
+   <button id="videoSoundBtn" class="absolute right-3 top-3 rounded-full border border-white/20 bg-black/65 px-3 py-2 text-[11px] font-bold text-white backdrop-blur" type="button"><i class="fa-solid fa-volume-high mr-1"></i> Aktifkan suara</button>
+  </div>
+  <p class="mt-2 text-center text-[10px] text-slate-500">Video diputar otomatis tanpa suara. Ketuk tombol suara untuk mengaktifkan audio.</p>
+ </section>
  <section class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_.95fr]">
   <div><div class="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/5 px-3 py-2 text-[10px] font-extrabold tracking-[.18em] text-cyan-200"><span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span> GAME TOP UP • MOBILE & PC</div>
    <h1 class="hero-title max-w-3xl text-5xl leading-[1.04] font-black sm:text-6xl lg:text-7xl">POWER UP YOUR <span class="gradient-text">NEXT LEVEL.</span></h1>
@@ -51,6 +67,12 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
  </section>
 
 
+ <section id="ceo" class="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
+  <div class="glass grid items-center gap-6 rounded-3xl p-5 sm:grid-cols-[180px_1fr] sm:p-7">
+   <img src="./assets/ceo-ciswanto.png" alt="Ciswanto, CEO Ciswanto Top Up Game" class="mx-auto aspect-[3/4] w-36 rounded-2xl border border-cyan-300/30 object-cover object-top shadow-xl sm:w-full">
+   <div><p class="text-[10px] font-black tracking-[.22em] text-cyan-300">PENGELOLA TOKO</p><h2 class="mt-2 text-2xl font-black sm:text-3xl">Ciswanto</h2><p class="mt-1 text-sm font-semibold text-slate-300">CEO • Ciswanto Top Up Game</p><p class="mt-3 max-w-2xl text-sm leading-6 text-slate-400">Salam kenal! Saya Ciswanto. Terima kasih sudah berkunjung. Silakan pilih game dan paket yang kamu butuhkan, lalu hubungi admin untuk konfirmasi pesanan.</p><div class="mt-4 flex flex-wrap gap-3 text-xs text-slate-300"><span><i class="fa-solid fa-location-dot mr-2 text-cyan-300"></i>Ujung Negoro, Batang, Jawa Tengah</span><a href="https://wa.me/6287880302852" class="font-bold text-emerald-300"><i class="fa-brands fa-whatsapp mr-1"></i> 0878-8030-2852</a></div><img src="./assets/foto-profil-ciswanto.jpg" alt="Foto profil Ciswanto" class="mt-4 h-16 w-16 rounded-full border border-white/20 object-cover"></div>
+  </div>
+ </section>
  <section id="promo" class="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
   <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><p class="text-[10px] font-black tracking-[.24em] text-fuchsia-300">PENAWARAN PILIHAN</p><h2 class="mt-2 text-3xl font-black">Promo & <span class="gradient-text">Keuntungan</span></h2><p class="mt-2 text-sm text-slate-400">Periksa ketentuan promo bersama admin sebelum melakukan pembayaran.</p></div><span class="rounded-full border border-fuchsia-300/20 bg-fuchsia-300/10 px-3 py-2 text-[10px] font-bold text-fuchsia-200">PROMO TOKO</span></div>
   <div class="grid gap-4 md:grid-cols-3">
@@ -99,7 +121,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 <script>
 /* KONFIGURASI TOKO: ubah nomor ini ke nomor WhatsApp admin format 628xxxxxxxxxx */
-const ADMIN_WA = "6281234567890"; // WAJIB diganti ke nomor WhatsApp resmi toko sebelum dipublikasikan
+const ADMIN_WA = "6287880302852";
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 let activeGame = null;
@@ -173,6 +195,8 @@ async function enableNotifications(){
 }
 $("#notifyBtn").addEventListener("click",enableNotifications);$("#notifyMobile").addEventListener("click",enableNotifications);
 $("#year").textContent=new Date().getFullYear();renderCart();
+const brandVideo=$("#brandVideo"),videoSoundBtn=$("#videoSoundBtn");
+videoSoundBtn.addEventListener("click",async()=>{try{brandVideo.muted=false;brandVideo.volume=1;await brandVideo.play();videoSoundBtn.innerHTML='<i class="fa-solid fa-volume-high mr-1"></i> Suara aktif';videoSoundBtn.disabled=true;videoSoundBtn.classList.add("opacity-70");}catch(err){toast("Audio belum bisa diputar","Coba ketuk tombol suara sekali lagi.");}});
 setTimeout(()=>toast("Selamat datang!","Pilih game untuk mulai membuat pesanan."),900);
 </script>
 </body></html>
