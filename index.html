@@ -276,4 +276,61 @@ if(!isStandalone)setTimeout(showInstallNotice,4500);
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 
 </script>
+
+<style>
+#cisAiLauncher{position:fixed;right:1rem;bottom:6rem;z-index:80;border:1px solid #45e6f5;background:#101827;color:#45e6f5;border-radius:999px;padding:13px 17px;font-weight:800;box-shadow:0 8px 30px #0008}
+#cisAiChat{position:fixed;right:1rem;bottom:10.5rem;z-index:85;width:min(380px,calc(100vw - 2rem));height:min(520px,calc(100vh - 13rem));display:none;flex-direction:column;background:#0d1420;border:1px solid #45e6f566;border-radius:18px;box-shadow:0 20px 70px #000b;overflow:hidden}
+#cisAiChat.open{display:flex}#cisAiChat .ai-head{padding:14px;background:#111d2c;border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center}
+#cisAiMessages{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+.ai-msg{max-width:88%;padding:10px 12px;border-radius:13px;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-user{align-self:flex-end;background:#164e63;color:#e0faff}.ai-bot{align-self:flex-start;background:#1b2637;color:#e5edf8}
+#cisAiForm{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff18}#cisAiInput{min-width:0;flex:1;background:#080e18;border:1px solid #ffffff25;border-radius:10px;padding:11px;color:white;font-size:12px;outline:none}
+#cisAiSend{background:#45e6f5;color:#061018;border-radius:10px;padding:0 14px;font-weight:900;font-size:12px}#cisAiChat small{color:#94a3b8}
+</style>
+<button id="cisAiLauncher" type="button" aria-label="Buka AI customer service"><i class="fa-solid fa-robot"></i> Tanya AI</button>
+<section id="cisAiChat" aria-label="AI customer service">
+ <div class="ai-head"><div><b class="text-sm">Ciswanto AI Assistant</b><br><small>Customer service • Bahasa Indonesia</small></div><button id="cisAiClose" type="button" aria-label="Tutup chat" class="text-xl text-slate-300">×</button></div>
+ <div id="cisAiMessages"><div class="ai-msg ai-bot">Halo! 👋 Saya asisten Ciswanto Top Up Game. Mau tanya katalog, cara pesan, pembayaran, atau promo? Untuk harga dan status transaksi, admin tetap menjadi sumber konfirmasi resmi.</div></div>
+ <form id="cisAiForm"><input id="cisAiInput" maxlength="1200" autocomplete="off" placeholder="Tulis pertanyaan kamu..." aria-label="Pesan untuk AI"><button id="cisAiSend" type="submit">Kirim</button></form>
+</section>
+<script>
+/* ================= PENGATURAN OPENROUTER =================
+   TEMPAT API KEY: ganti teks di bawah dengan API key OpenRouter milikmu.
+   PERINGATAN: key di HTML publik dapat dilihat dan disalahgunakan siapa pun.
+   Gunakan hanya key uji dengan limit rendah; jangan gunakan key utama.
+*/
+const OPENROUTER_API_KEY = "TEMPEL_API_KEY_OPENROUTER_DI_SINI";
+const OPENROUTER_MODEL = "openrouter/free";
+(function(){
+ const launcher=document.getElementById("cisAiLauncher"),panel=document.getElementById("cisAiChat");
+ const close=document.getElementById("cisAiClose"),form=document.getElementById("cisAiForm");
+ const input=document.getElementById("cisAiInput"),messages=document.getElementById("cisAiMessages"),send=document.getElementById("cisAiSend");
+ const history=[];
+ launcher.addEventListener("click",()=>panel.classList.toggle("open"));
+ close.addEventListener("click",()=>panel.classList.remove("open"));
+ function bubble(text,who){const el=document.createElement("div");el.className="ai-msg "+(who==="user"?"ai-user":"ai-bot");el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;}
+ function websiteContext(){
+  const games=[...document.querySelectorAll(".game-card")].map(card=>({nama:card.dataset.name,kategori:card.dataset.category,paket:(card.dataset.options||"").split("|").filter(Boolean)}));
+  return JSON.stringify({namaToko:"Ciswanto Top Up Game",adminWhatsApp:"+6287880302852",lokasi:"Ujung Negoro, Batang, Jawa Tengah",caraPesan:"Pilih game dan paket, isi Player ID, nama, metode pembayaran, lalu kirim order melalui WhatsApp admin. Harga final dan instruksi pembayaran dikonfirmasi admin.",pembayaran:"Pilihan metode dapat muncul pada formulir, tetapi ketersediaan dan instruksi pembayaran wajib dikonfirmasi admin. Website tidak memproses pembayaran otomatis.",promo:"Promo dan cashback harus dikonfirmasi admin; jangan menjanjikan nilai atau ketersediaan.",katalog:games});
+ }
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();const question=input.value.trim();if(!question)return;
+  if(!OPENROUTER_API_KEY||OPENROUTER_API_KEY==="TEMPEL_API_KEY_OPENROUTER_DI_SINI"){bubble("AI belum dikonfigurasi. Pemilik toko perlu memasukkan API key OpenRouter pada bagian pengaturan di kode HTML. Kamu tetap bisa menghubungi admin WhatsApp +6287880302852.","bot");return;}
+  bubble(question,"user");input.value="";send.disabled=true;send.textContent="...";
+  const wait=bubble("Sedang menyiapkan jawaban...","bot");
+  const system="Kamu adalah customer service ramah Ciswanto Top Up Game. Jawab dalam Bahasa Indonesia yang jelas, santai, dan ringkas. Gunakan hanya konteks situs berikut: "+websiteContext()+". Jangan mengarang harga, stok, diskon, cashback, kerja sama resmi, bukti pembayaran, atau status transaksi. Jika data tidak tersedia, arahkan pelanggan ke admin WhatsApp +6287880302852. Jelaskan bahwa website hanya menyiapkan pesanan dan admin mengonfirmasi harga serta pembayaran. Jangan pernah meminta password, PIN, OTP, atau kode pemulihan. Jangan mengklaim pembayaran atau top up otomatis.";
+  history.push({role:"user",content:question});
+  try{
+   const response=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+OPENROUTER_API_KEY,"Content-Type":"application/json","HTTP-Referer":location.origin,"X-Title":"Ciswanto Top Up Game"},body:JSON.stringify({model:OPENROUTER_MODEL,messages:[{role:"system",content:system},...history.slice(-10)],temperature:0.4,max_tokens:500})});
+   const data=await response.json();
+   if(!response.ok)throw new Error(data?.error?.message||("HTTP "+response.status));
+   const answer=data?.choices?.[0]?.message?.content;
+   if(!answer)throw new Error("AI tidak mengembalikan jawaban.");
+   wait.remove();bubble(answer,"bot");history.push({role:"assistant",content:answer});
+  }catch(err){wait.remove();bubble("Maaf, layanan AI sedang bermasalah: "+String(err.message||err).slice(0,180)+". Silakan hubungi admin WhatsApp +6287880302852.","bot");history.pop();}
+  finally{send.disabled=false;send.textContent="Kirim";input.focus();}
+ });
+})();
+</script>
+
 </body></html>
