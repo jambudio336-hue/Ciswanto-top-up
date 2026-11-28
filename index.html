@@ -5,6 +5,8 @@
 <meta name="description" content="Ciswanto Top Up Game menyediakan layanan pemesanan top up game Mobile dan PC dengan proses mudah dan konfirmasi admin.">
 <title>Ciswanto Top Up Game | Top Up Game Mobile & PC</title>
 <link rel="icon" type="image/png" href="./assets/logo-ciswanto.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ciswanto Top Up">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -33,6 +35,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
  </div>
  <nav id="mobileNav" class="mobile-nav hidden flex-col gap-4 border-t border-white/10 px-5 py-4 text-sm text-slate-300 sm:hidden"><a href="#home">Beranda</a><a href="#catalog">Katalog Game</a><a href="#jual-game">Game Dijual</a><a href="#payments">Pembayaran</a><a href="#promo">Promo</a><a href="#steps">Cara Pesan</a><a href="#help">Bantuan</a><button id="notifyMobile" class="text-left text-cyan-300">Aktifkan notifikasi</button></nav>
 </header>
+<aside id="installNotice" class="fixed bottom-4 left-4 right-4 z-[70] mx-auto hidden max-w-xl rounded-2xl border border-cyan-300/30 bg-[#101827]/95 p-4 shadow-2xl shadow-black/50 backdrop-blur-xl" role="dialog" aria-label="Pasang aplikasi Ciswanto Top Up"><div class="flex items-start gap-3"><img src="./assets/logo-ciswanto.png" alt="" class="h-12 w-12 rounded-xl object-cover"><div class="min-w-0 flex-1"><p class="text-sm font-extrabold">Pasang Ciswanto Top Up Game</p><p id="installNoticeText" class="mt-1 text-xs leading-5 text-slate-300">Akses lebih cepat langsung dari layar utama perangkatmu.</p><div class="mt-3 flex flex-wrap gap-2"><button id="installAppBtn" class="btn-main rounded-lg px-3 py-2 text-xs">Pasang aplikasi</button><a href="https://github.com/jambudio336-hue/Ciswanto-top-up/releases/latest" target="_blank" rel="noopener" class="rounded-lg border border-white/15 px-3 py-2 text-xs font-bold">Cek APK Android</a></div></div><button id="closeInstallNotice" class="rounded-lg p-2 text-slate-400" aria-label="Tutup pemberitahuan"><i class="fa-solid fa-xmark"></i></button></div></aside>
 <main id="home">
  <section class="mx-auto max-w-7xl px-4 pt-5 sm:px-6">
   <div class="relative overflow-hidden rounded-3xl border border-cyan-300/20 bg-slate-950 shadow-2xl shadow-cyan-950/30">
@@ -208,5 +211,20 @@ $("#year").textContent=new Date().getFullYear();renderCart();
 const brandVideo=$("#brandVideo"),videoSoundBtn=$("#videoSoundBtn");
 videoSoundBtn.addEventListener("click",async()=>{try{brandVideo.muted=false;brandVideo.volume=1;await brandVideo.play();videoSoundBtn.innerHTML='<i class="fa-solid fa-volume-high mr-1"></i> Suara aktif';videoSoundBtn.disabled=true;videoSoundBtn.classList.add("opacity-70");}catch(err){toast("Audio belum bisa diputar","Coba ketuk tombol suara sekali lagi.");}});
 setTimeout(()=>toast("Selamat datang!","Pilih game untuk mulai membuat pesanan."),900);
+// Instalasi PWA dan pemberitahuan APK
+let deferredInstallPrompt=null;
+const installNotice=document.getElementById("installNotice");
+const installAppBtn=document.getElementById("installAppBtn");
+const installNoticeText=document.getElementById("installNoticeText");
+const closeInstallNotice=document.getElementById("closeInstallNotice");
+const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+function showInstallNotice(){if(!isStandalone&&!sessionStorage.getItem("ciswanto-install-dismissed"))installNotice.classList.remove("hidden");}
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installNoticeText.textContent="Website ini bisa dipasang seperti aplikasi di perangkatmu.";installAppBtn.textContent="Pasang sekarang";showInstallNotice();});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;installNotice.classList.add("hidden");toast("Aplikasi berhasil dipasang","Ciswanto Top Up siap dibuka dari layar utama.");});
+installAppBtn.addEventListener("click",async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice.outcome==="accepted")installNotice.classList.add("hidden");}else{installNoticeText.textContent="Untuk memasang website: buka menu browser lalu pilih 'Tambahkan ke layar utama' atau 'Instal aplikasi'. APK Android akan tersedia melalui halaman rilis jika sudah diterbitkan.";window.open("https://github.com/jambudio336-hue/Ciswanto-top-up/releases/latest","_blank","noopener");}});
+closeInstallNotice.addEventListener("click",()=>{installNotice.classList.add("hidden");sessionStorage.setItem("ciswanto-install-dismissed","1");});
+if(!isStandalone)setTimeout(showInstallNotice,4500);
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+
 </script>
 </body></html>
