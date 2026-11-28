@@ -238,7 +238,7 @@ function setGame(card){
  $("#packageSelect").innerHTML='<option value="">Pilih paket</option>'+activeGame.options.map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>').join("");
  openModal("#orderModal");
 }
-$$(".order-game").forEach(btn=>btn.addEventListener("click",e=>{e.stopPropagation();setGame(btn.closest(".game-card"));}));
+$$$(".order-game").forEach(btn=>btn.addEventListener("click",e=>{e.stopPropagation();setGame(btn.closest(".game-card"));}));
 function saveCart(){localStorage.setItem("ciswanto_cart",JSON.stringify(cart));renderCart();}
 function addToCart(game,pack){cart.push({id:Date.now()+Math.random(),game,pack});saveCart();toast("Ditambahkan ke keranjang",game+" • "+pack);}
 function renderCart(){
@@ -246,10 +246,10 @@ function renderCart(){
  $("#cartEmpty").classList.toggle("hidden",cart.length>0);$("#checkoutBtn").classList.toggle("hidden",cart.length===0);
  cart.forEach(item=>{const row=document.createElement("div");row.className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-3";
  row.innerHTML='<div><b class="block text-xs">'+escapeHtml(item.game)+'</b><span class="text-[10px] text-slate-400">'+escapeHtml(item.pack)+'</span></div><button class="remove-item rounded-lg px-3 py-2 text-xs text-rose-300" data-id="'+item.id+'"><i class="fa-solid fa-trash"></i></button>';$("#cartItems").appendChild(row);});
- $$(".remove-item").forEach(b=>b.addEventListener("click",()=>{cart=cart.filter(i=>String(i.id)!==b.dataset.id);saveCart();}));
+ $$$(".remove-item").forEach(b=>b.addEventListener("click",()=>{cart=cart.filter(i=>String(i.id)!==b.dataset.id);saveCart();}));
 }
 $("#cartBtn").addEventListener("click",()=>{renderCart();openModal("#cartModal")});
-$$(".close-cart").forEach(b=>b.addEventListener("click",()=>closeModal("#cartModal")));
+$$$(".close-cart").forEach(b=>b.addEventListener("click",()=>closeModal("#cartModal")));
 $("#checkoutBtn").addEventListener("click",()=>{if(!cart.length)return;activeGame={name:cart.map(i=>i.game).join(", "),currency:"Paket",options:cart.map(i=>i.game+" — "+i.pack),fromCart:true};$("#orderTitle").textContent="Checkout Keranjang";$("#packageSelect").innerHTML=activeGame.options.map(v=>'<option>'+escapeHtml(v)+'</option>').join("");closeModal("#cartModal");openModal("#orderModal");});
 $("#closeOrder").addEventListener("click",()=>closeModal("#orderModal"));
 $("#orderForm").addEventListener("submit",e=>{
@@ -268,7 +268,7 @@ $("#orderForm").addEventListener("submit",e=>{
 let category="all";
 let favoriteGames=JSON.parse(localStorage.getItem("ciswanto_favorites")||"[]");
 function renderFavoriteButtons(){
- $(".game-card").forEach(card=>{
+ $$(".game-card").forEach(card=>{
   const cover=card.querySelector(".cover");if(!cover)return;
   let btn=cover.querySelector(".favorite-toggle");
   if(!btn){btn=document.createElement("button");btn.type="button";btn.className="favorite-toggle absolute right-3 top-3 z-20 grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-black/65 text-white";btn.setAttribute("aria-label","Tambah ke favorit");cover.appendChild(btn);}
@@ -280,14 +280,14 @@ function renderFavoriteButtons(){
 }
 function filterGames(){
  const q=$("#searchInput").value.toLowerCase().trim();let shown=0;
- $$(".game-card").forEach(card=>{const ok=card.dataset.name.toLowerCase().includes(q)&&(category==="all"||category==="favorites"?category==="all"||favoriteGames.includes(card.dataset.name):card.dataset.category===category);card.classList.toggle("hidden",!ok);if(ok)shown++;});
+ $$$(".game-card").forEach(card=>{const ok=card.dataset.name.toLowerCase().includes(q)&&(category==="all"||category==="favorites"?category==="all"||favoriteGames.includes(card.dataset.name):card.dataset.category===category);card.classList.toggle("hidden",!ok);if(ok)shown++;});
  $("#noResults").classList.toggle("hidden",shown>0);
 }
 $("#searchInput").addEventListener("input",filterGames);
 renderFavoriteButtons();
-$$(".filter-btn").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.filter;$$(".filter-btn").forEach(x=>x.className="filter-btn rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-slate-400");b.className="filter-btn rounded-full border border-cyan-300/50 bg-cyan-300/10 px-4 py-2 text-xs font-bold text-cyan-200";filterGames();}));
+$$$(".filter-btn").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.filter;$$$(".filter-btn").forEach(x=>x.className="filter-btn rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-slate-400");b.className="filter-btn rounded-full border border-cyan-300/50 bg-cyan-300/10 px-4 py-2 text-xs font-bold text-cyan-200";filterGames();}));
 $("#menuBtn").addEventListener("click",()=>$("#mobileNav").classList.toggle("open"));
-$$('#mobileNav a').forEach(a=>a.addEventListener("click",()=>$("#mobileNav").classList.remove("open")));
+$$$('#mobileNav a').forEach(a=>a.addEventListener("click",()=>$("#mobileNav").classList.remove("open")));
 $("#helpWa").href="https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent("Halo Admin Ciswanto, saya ingin bertanya tentang top up game.");
 $("#promoWa").href="https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent("Halo Admin Ciswanto, saya ingin mengetahui promo dan program cashback yang sedang berlaku.");
 
@@ -310,7 +310,7 @@ function renderOrderHistory(){
  orderHistory=JSON.parse(localStorage.getItem("ciswanto_order_history")||"[]");
  if(!orderHistory.length){host.innerHTML='<div class="rounded-xl border border-white/10 bg-white/[.03] p-4 text-xs text-slate-400">Belum ada pesanan tersimpan di perangkat ini.</div>';return;}
  host.innerHTML=orderHistory.map(o=>'<article class="rounded-xl border border-white/10 bg-white/[.03] p-4"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-xs">'+escapeHtml(o.id)+'</b><span class="rounded-full border border-amber-300/20 bg-amber-300/10 px-2 py-1 text-[10px] text-amber-200">'+escapeHtml(o.status||"Menunggu konfirmasi admin")+'</span></div><p class="mt-2 text-xs text-slate-300">'+escapeHtml(o.game)+' • '+escapeHtml(o.pack)+'</p><p class="mt-1 text-[10px] text-slate-500">Dibuat: '+escapeHtml(new Date(o.created).toLocaleString("id-ID"))+' · Pembayaran: '+escapeHtml(o.payment)+'</p><button class="ask-order mt-3 rounded-lg border border-emerald-300/25 px-3 py-2 text-[10px] font-bold text-emerald-200" data-id="'+escapeHtml(o.id)+'">Tanyakan status via WhatsApp</button></article>').join("");
- $$(".ask-order").forEach(btn=>btn.addEventListener("click",()=>{const o=orderHistory.find(x=>x.id===btn.dataset.id);if(!o)return;const msg="Halo Admin Ciswanto, saya ingin menanyakan status pesanan "+o.id+". Game: "+o.game+". Paket: "+o.pack+". Mohon informasi terbaru. Terima kasih.";window.open("https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(msg),"_blank","noopener");}));
+ $$$(".ask-order").forEach(btn=>btn.addEventListener("click",()=>{const o=orderHistory.find(x=>x.id===btn.dataset.id);if(!o)return;const msg="Halo Admin Ciswanto, saya ingin menanyakan status pesanan "+o.id+". Game: "+o.game+". Paket: "+o.pack+". Mohon informasi terbaru. Terima kasih.";window.open("https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(msg),"_blank","noopener");}));
 }
 $("#refreshHistory")?.addEventListener("click",()=>{renderOrderHistory();toast("Riwayat dimuat","Menampilkan pesanan yang tersimpan di perangkat ini.");});
 $("#year").textContent=new Date().getFullYear();renderCart();renderOrderHistory();
